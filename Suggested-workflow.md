@@ -1,6 +1,6 @@
 # The problem
 
-You are making a service which has to work with a HTTP API developed by another internal team. 
+You are making a service which has to work with a HTTP API developed by another team. 
 
 ## Considerations
 
@@ -29,14 +29,14 @@ Easy!
 
 ## Check your configuration is accurate 
 
-A common problem with fake servers is that they can diverge from what the real server actually does. Mockingjay doesn't let this happen. 
+A common problem with fake servers is that they can diverge from what the real server actually does. This can mean your build is green but your software wont work. Mockingjay doesn't let this happen. 
 
 ````bash
 $ mockingjay-server -config=myconfig.yaml -realURL=http://some-real-api.com
 ````
 Now that you know your configuration is compatible with the real server, you can now write integration code against it, reasonably confident it will work. 
 
-Now might be a good idea to send this configuration to the API creators so they can add this command to their CI pipeline so they know if they create a breaking change. You should also wire it into your own build.
+Now might be a good idea to send this configuration to the API creators (if you can) so they can add this command to their CI pipeline so they know if they create a breaking change. You should also wire it into your own build.
 
 ## Running your fake server
 
