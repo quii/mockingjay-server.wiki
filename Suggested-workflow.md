@@ -8,7 +8,7 @@ You are making a service which has to work with a HTTP API developed by another 
 - You want to have consumer driven contracts so that if a breaking change is made by the API, both parties know about it and can deal with it
 - Before going live you want to stress test your service with a life-like environment. A normal fake service would be too reliable. 
 
-Obviously, mockingjay is the hammer to solve all problems. 
+Obviously, mockingjay is the hammer to solve all problems. [Install it](https://github.com/quii/mockingjay-server/wiki/Installing)
 
 # Define the integration point as configuration
 
