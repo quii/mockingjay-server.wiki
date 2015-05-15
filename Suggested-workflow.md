@@ -27,7 +27,9 @@ Obviously, mockingjay is the hammer to solve all problems. [Install it](https://
 
 Easy!
 
-## Check your configuration is accurate
+## Check your configuration is accurate 
+
+A common problem with fake servers is that they can diverge from what the real server actually does. Mockingjay doesn't let this happen. 
 
 ````bash
 $ mockingjay-server -config=myconfig.yaml -realURL=http://some-real-api.com
