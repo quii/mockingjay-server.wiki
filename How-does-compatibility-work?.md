@@ -1,4 +1,4 @@
-Mockingjay will obviously check easy things such as status codes, URLs and headers to see if they match. If you define you want a particular header and it doesn't come, then it will fail. What's more interesting is how response bodies are checked
+Mockingjay will check easy things such as status codes, URLs and headers to see if they match. If you define you want a particular header and it isn't in the response, then it will fail. What's more interesting is how response bodies are checked
 
 ## If it detects it should be JSON...
 
