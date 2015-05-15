@@ -1,0 +1,76 @@
+# The problem
+
+You are making a service which has to work with a HTTP API developed by another internal team. 
+
+## Considerations
+
+- You want to have some integration tests, but you don't to tie your own build down an external service so you will want to have a fake server which acts like the API. 
+- You want to have consumer driven contracts so that if a breaking change is made by the API, both parties know about it and can deal with it
+- Before going live you want to stress test your service with a life-like environment. A normal fake service would be too reliable. 
+
+Obviously, mockingjay is the hammer to solve all problems. 
+
+# Define the integration point as configuration
+
+````yaml
+---
+ - name: Test endpoint
+   request:
+     uri: /hello
+     method: GET
+   response:
+     code: 200
+     body: '{"message": "hello, world"}'
+     headers:
+       content-type: text/json
+````
+
+Easy!
+
+## Check your configuration is accurate
+
+````bash
+$ mockingjay-server -config=myconfig.yaml -realURL=http://some-real-api.com
+````
+Now that you know your configuration is compatible with the real server, you can now write integration code against it, reasonably confident it will work. 
+
+Now might be a good idea to send this configuration to the API creators so they can add this command to their CI pipeline so they know if they create a breaking change. You should also wire it into your own build.
+
+## Running your fake server
+
+````bash
+$ mockingjay-server -config=example.yaml
+````
+
+## Testing performance
+
+Mockingjay is the fastest server on earth, and is far more reliable than real APIs. So running as normal wont be very helpful if you are trying to stress-test your service. Thankfully you can make mockingjay act erratically by sending a meddling monkey at it. 
+
+Define another yaml file like this: 
+
+````yaml
+---
+# Writes a different body 50% of the time
+- body: "This is wrong :( "
+  frequency: 0.5
+
+# Delays initial writing of response by a second 10% of the time
+- delay: 1000
+  frequency: 0.1
+
+# Returns a 404 30% of the time
+- status: 404
+  frequency: 0.3
+
+# Write 10,000,000 garbage bytes 10% of the time
+- garbage: 10000000
+  frequency: 0.09
+````
+
+I don't know how reliable or not your downstream API is, so it might be worth experimenting with various configurations to make sure your service is robust enough. 
+
+````bash
+$ mockingjay-server -config=myconfig.yaml -monkeyConfig=monkey-business.yaml
+````
+
+It's hard to predict the nature of downstream problems, so make sure you have really good monitoring so you can understand the problems you face and then you can simulate them easily on a local environment with mockingjay.
