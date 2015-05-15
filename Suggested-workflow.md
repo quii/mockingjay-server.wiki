@@ -4,7 +4,7 @@ You are making a service which has to work with a HTTP API developed by another 
 
 ## Considerations
 
-- You want to have some integration tests, but you don't to tie your own build down an external service so you will want to have a fake server which acts like the API. 
+- You want to have some integration tests, but you don't want to tie your own build down to an external service so you will want to have a fake server which acts like the API. 
 - You want to have consumer driven contracts so that if a breaking change is made by the API, both parties know about it and can deal with it
 - Before going live you want to stress test your service with a life-like environment. A normal fake service would be too reliable. 
 
