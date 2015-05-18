@@ -1,12 +1,14 @@
 # The problem
 
-You are making a service which has to work with a HTTP API developed by another team. 
+You are making a service which has to work with a HTTP API developed by another team. Multiply this by 100 because.. microservices.
 
 ## Considerations
 
 - You want to have some integration tests, but you don't want to tie your own build down to an external service so you will want to have a fake server which acts like the API. 
 - You want to have consumer driven contracts so that if a breaking change is made by the API, both parties know about it and can deal with it
 - Before going live you want to stress test your service with a life-like environment. A normal fake service would be too reliable. 
+- Because you have to do this a million times, you'd prefer it if you wouldn't had to duplicate the logic of **given a http request, give me this response** in both integration tests and consumer driven contracts. 
+- You prefer to write code that does things, not make you less paranoid about breaking changes made by other teams. 
 
 Obviously, mockingjay is the hammer to solve all problems. [Install it](https://github.com/quii/mockingjay-server/wiki/Installing)
 
