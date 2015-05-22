@@ -10,4 +10,4 @@ It checks types and checks the whole structure it gets (i.e nested). For arrays,
 
 ## If it detects XML
 
-The same as above, but it's not done yet! 
+The same as above.
