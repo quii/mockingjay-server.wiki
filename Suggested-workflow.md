@@ -80,3 +80,7 @@ $ mockingjay-server -config=myconfig.yaml -monkeyConfig=monkey-business.yaml
 Configure your service to point at mockingjay then do some testing. According to your configuration your service will have to deal with the downstream flakiness, just like how it will have to do in production.
 
 It's hard to predict the nature of downstream problems, so make sure you have really good monitoring so you can understand the problems you face and then you can simulate them easily on a local environment with mockingjay.
+
+## Changes
+
+APIs evolve and sometimes make breaking changes. If you have the CDC check in CI you will know when this happens. Simply update the yaml file and then your integration tests will fail. Fix them and then everything should just go green. By keeping the information of the contract in one file, rather than dispersed in scripts you can keep on top of an expanding set of microservices easier. 
