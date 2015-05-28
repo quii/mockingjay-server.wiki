@@ -1,6 +1,6 @@
 Usually it is desirable to have some kind of post-deploy check in your CI to make sure that your new software artefact is working. I hope you wouldn't have someone checking this manually :) 
 
-To keep things simple and quick you would often use a bash script which perhaps checks the status code or if you're being fancy you look for some particular string in a response. 
+To keep things simple and quick you would often use a bash script which perhaps checks the status code or if you're being fancy you look for a particular string in the response. 
 
 It's important to stress that you usually want these tests to be lightweight, you don't just to run all your functional/acceptance tests again as the feedback is slow and could be flaky. 
 
