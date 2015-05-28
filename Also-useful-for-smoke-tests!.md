@@ -22,3 +22,5 @@ $ mockingjay-server -config=smoke-test.yaml -realURL=http://link.springer.com
 2015/05/28 13:35:57 ✔ Some article on link.springer.com should have a title (GET /article/10.1007/s12239-015-0085-3)
 2015/05/28 13:35:57 All endpoints are compatible
 ````
+
+You can try this configuration yourself and it will reach to http://link.springer.com to check it's working. 
