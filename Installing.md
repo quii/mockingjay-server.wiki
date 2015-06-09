@@ -1,7 +1,7 @@
 ## If you have go installed
 
 ````bash
-go get https://github.com/quii/mockingjay-server/
+go get github.com/quii/mockingjay-server/
 ````
 
 ## If you don't, just download a binary
