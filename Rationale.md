@@ -8,7 +8,16 @@ In addition you might be writing integration tests against fakes/stubs to check 
 
 ![alt tag](http://i.imgur.com/oC6BjGn.png)
 
-If you squint hard enough, you can imagine that the requirements for both CDCs and fake servers are the same. *Given a particular request, I expect a particular kind of response*. Yet with this set up you are duplicating this information _with code_ in two different files which obviously isn't ideal.
+If you squint hard enough, you can imagine that the requirements for both CDCs and fake servers are the same. 
+
+    Given a particular request
+    When I send it to the real OR fake server
+    Then I expect a particular kind of response. 
+
+Yet with this set up you are duplicating this information _with code_ in two different places which can lead to:
+- Inconsistencies
+- Code/logic creeping into your fake servers
+- Green builds even though the fake is "wrong"
 
 What mockingjay enables you to do is to capture these requirements in one configuration file.
 
@@ -35,7 +44,7 @@ From this you can create a fake server to write integration tests with and also 
 - No coding whatsoever, so no naughtiness in fake servers overcomplicating things. Even non developers can add new scenarios to test with.
 - The contract is defined once, rather than dispersed across different scripts which you have to keep in sync.
 - Entirely language agnostic. If you speak HTTP you can use mockingjay.
-- Checks the structure of the data (currently JSON is the only type checked) rather than the contents, which will reduce flakiness of your builds.
+- Checks the structure of the data (JSON and XML only) rather than the contents, which will reduce flakiness of your builds.
 - Both the fake server and CDCs are really fast to run, to help keep your builds fast.
 
 #### Drawbacks/constraints
