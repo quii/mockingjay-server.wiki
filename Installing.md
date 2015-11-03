@@ -4,7 +4,7 @@
 go get github.com/quii/mockingjay-server/
 ````
 
-If you're unfamiliar with installing software via `go get`, you should check out https://golang.org/doc/code.html.
+If you're unfamiliar with installing software via `go get`, you should check out https://golang.org/doc/code.html. When you do `go get` it will install it at `$GOPATH/bin`, so for convenience you should have that in your `$PATH`
 
 ## If you don't, just download a binary
 
