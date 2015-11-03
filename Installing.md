@@ -4,6 +4,8 @@
 go get github.com/quii/mockingjay-server/
 ````
 
+If you're unfamiliar with installing software via `go get`, you should check out https://golang.org/doc/code.html.
+
 ## If you don't, just download a binary
 
 https://github.com/quii/mockingjay-server/releases
