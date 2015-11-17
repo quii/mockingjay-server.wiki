@@ -6,7 +6,13 @@ go get github.com/quii/mockingjay-server/
 
 If you're unfamiliar with installing software via `go get`, you should check out https://golang.org/doc/code.html. When you do `go get` it will install it at `$GOPATH/bin`, so for convenience you should have that in your `$PATH`
 
-## If you don't, just download a binary
+## If you'd like to use a Docker Image
+
+````bash
+docker run --rm=true -p 8080:8080 -v ${PWD}/example.yaml:/example.yaml quii/mockingjay-server:mter -config=/example.yaml -port=8080
+````
+
+## Or if you just want to download a binary
 
 https://github.com/quii/mockingjay-server/releases
 
