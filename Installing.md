@@ -9,7 +9,7 @@ If you're unfamiliar with installing software via `go get`, you should check out
 ## If you'd like to use a Docker Image
 
 ````bash
-docker run --rm=true -p 8080:8080 -v ${PWD}/example.yaml:/example.yaml quii/mockingjay-server:1.5 -config=/example.yaml -port=8080
+docker run --rm=true -p 8080:8080 -v ${PWD}/example.yaml:/example.yaml quii/mockingjay-server:1.5.1 -config=/example.yaml -port=8080
 ````
 
 ## Or if you just want to download a binary
