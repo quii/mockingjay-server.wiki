@@ -12,6 +12,17 @@ If you're unfamiliar with installing software via `go get`, you should check out
 docker run --rm=true -p 8080:8080 -v ${PWD}/example.yaml:/example.yaml quii/mockingjay-server:1.5.1 -config=/example.yaml -port=8080
 ````
 
+## It works really nicely with Docker Compose
+```` yaml
+fakeAPI:
+  image: quii/mockingjay-server:1.5.2
+  volumes:
+    - ./test/fakes:/fakes
+  command: -config=/fakes/api.yaml
+  ports:
+   - "9090:9090"
+````
+
 ## Or if you just want to download a binary
 
 https://github.com/quii/mockingjay-server/releases
