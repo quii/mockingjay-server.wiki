@@ -15,7 +15,7 @@ docker run --rm=true -p 8080:8080 -v ${PWD}/example.yaml:/example.yaml quii/mock
 ## It works really nicely with Docker Compose
 ```` yaml
 fakeAPI:
-  image: quii/mockingjay-server:1.5.3
+  image: quii/mockingjay-server:1.5.5
   volumes:
     - ./test/fakes:/fakes
   command: -config=/fakes/api.yaml
